@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -259,8 +260,7 @@
 
     <!-- Dos Botones Directos de Descarga (GitHub Releases v1.0) -->
     <div class="buttons-grid">
-      <a href="https://github.com"
-         download="GafoGo-Usuarios.apk"
+      <a href="https://github.com/alllira26gift-hash/gafogo-apps/releases/download/v1.0/GafoGo-Usuarios.apk"
          class="btn-download btn-clientes">
         <span style="font-size:22px;">📲</span>
         <span style="text-align:left; line-height:1.2;">
@@ -269,8 +269,7 @@
         </span>
       </a>
 
-      <a href="https://github.com"
-         download="GafoGo-Repartidores.apk"
+      <a href="https://github.com/alllira26gift-hash/gafogo-apps/releases/download/v1.0/GafoGo-Repartidores.apk"
          class="btn-download btn-repartidores">
         <span style="font-size:22px;">🏍️</span>
         <span style="text-align:left; line-height:1.2;">
@@ -333,7 +332,12 @@
     (function () {
       const c = document.getElementById('snow-canvas'), ctx = c.getContext('2d');
       let w = c.width = innerWidth, h = c.height = innerHeight;
-      addEventListener('resize', () => { w = c.width = innerWidth; h = c.height = innerHeight; });
+
+      addEventListener('resize', () => {
+        w = c.width = innerWidth;
+        h = c.height = innerHeight;
+      });
+
       const flakes = Array.from({ length: 45 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -341,27 +345,35 @@
         d: Math.random() * 0.8 + 0.35,
         drift: Math.random() * 0.6 - 0.3
       }));
+
       (function loop() {
         ctx.clearRect(0, 0, w, h);
-Usa el código con precaución.
-ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-ctx.beginPath();
-for (const f of flakes) {
-ctx.moveTo(f.x, f.y);
-ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-}
-ctx.fill();
-for (const f of flakes) {
-f.y += f.d;
-f.x += f.drift;
-if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
-if (f.x > w) f.x = 0;
-if (f.x < 0) f.x = w;
-}
-requestAnimationFrame(loop);
-})();
-})();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.beginPath();
 
-<FollowUp>
-Cuando quieras que pasemos a corregir el error **`ruteoPreview is not defined`** en tu **plantilla XML de Blogger** (o conectar tu subdominio propio `downloads.` en GoDaddy), avísame y lo dejamos listo.
-</FollowUp>
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        }
+
+        ctx.fill();
+
+        for (const f of flakes) {
+          f.y += f.d;
+          f.x += f.drift;
+
+          if (f.y > h) {
+            f.y = -5;
+            f.x = Math.random() * w;
+          }
+
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+        }
+
+        requestAnimationFrame(loop);
+      })();
+    })();
+  </script>
+</body>
+</html>
